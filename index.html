@@ -70,22 +70,72 @@
       </section>
     </main>
   </div>
+
   <script>
     const translations = {
-      ar: { dir: 'rtl', lang: 'ar', title: 'محمود الحلو · غزة', brand: 'محمود الحلو · غزة', toggle: 'English', eyebrow: 'نداء عائلة من غزة', headline: 'ساعد محمود الحلو وعائلته على إيجاد الأمان والأمل', description: 'لقد تضرر منزلنا ونحن اليوم نحاول إعادة بناء حياتنا وتأمين أبسط مقومات العيش الكريم. أي مساهمة، مهما كانت بسيطة، تصنع فرقاً كبيراً.', waBtn: 'تبرع عبر واتساب', waText: 'مرحباً، أرغب في التبرع لمساعدة محمود الحلو.', goalLabel: 'هدف الحملة', goalDesc: 'دعم الغذاء والمأوى والاحتياجات الطبية والتعليم' },
-      en: { dir: 'ltr', lang: 'en', title: 'Mahmoud Al-Helou · Gaza', brand: 'MAHMOUD · GAZA', toggle: 'العربية', eyebrow: "A FAMILY'S APPEAL FROM GAZA", headline: 'Help Mahmoud Al-Helou find safety and hope', description: 'Our home was destroyed. Today, we are trying to rebuild our lives and secure basic needs. Any support, no matter how small, makes a real difference.', waBtn: 'Donate via WhatsApp', waText: 'Hello, I would like to donate to help Mahmoud Al-Helou.', goalLabel: 'FUNDRAISING GOAL', goalDesc: 'Support food, shelter, medical needs and education' }
+      ar: {
+        dir: 'rtl',
+        lang: 'ar',
+        title: 'محمود الحلو · غزة',
+        brand: 'محمود الحلو · غزة',
+        toggle: 'English',
+        eyebrow: 'نداء عائلة من غزة',
+        headline: 'ساعد محمود الحلو وعائلته على إيجاد الأمان والأمل',
+        description: 'لقد تضرر منزلنا ونحن اليوم نحاول إعادة بناء حياتنا وتأمين أبسط مقومات العيش الكريم. أي مساهمة، مهما كانت بسيطة، تصنع فرقاً كبيراً.',
+        waBtn: 'تبرع عبر واتساب',
+        waText: 'مرحباً، أرغب في التبرع لمساعدة محمود الحلو.',
+        goalLabel: 'هدف الحملة',
+        goalDesc: 'دعم الغذاء والمأوى والاحتياجات الطبية والتعليم'
+      },
+      en: {
+        dir: 'ltr',
+        lang: 'en',
+        title: 'Mahmoud Al-Helou · Gaza',
+        brand: 'MAHMOUD · GAZA',
+        toggle: 'العربية',
+        eyebrow: "A FAMILY'S APPEAL FROM GAZA",
+        headline: 'Help Mahmoud Al-Helou find safety and hope',
+        description: 'Our home was destroyed. Today, we are trying to rebuild our lives and secure basic needs. Any support, no matter how small, makes a real difference.',
+        waBtn: 'Donate via WhatsApp',
+        waText: 'Hello, I would like to donate to help Mahmoud Al-Helou.',
+        goalLabel: 'FUNDRAISING GOAL',
+        goalDesc: 'Support food, shelter, medical needs and education'
+      }
     };
+
     let currentLang = 'ar';
     const langToggle = document.getElementById('langToggle');
     const waBtn = document.getElementById('waBtn');
-    langToggle.addEventListener('click', () => {
-      currentLang = currentLang === 'ar' ? 'en' : 'ar';
-      const t = translations[currentLang];
-      document.documentElement.lang = t.lang;
-      document.documentElement.dir = t.dir;
-      document.body.dir = t.dir;
-      document.title = t.title;
-      document.getElementById('brand').textContent = t.brand;
-      langToggle.textContent = t.toggle;
-      document.getElement
 
+    if (langToggle) {
+      langToggle.addEventListener('click', () => {
+        currentLang = currentLang === 'ar' ? 'en' : 'ar';
+        const t = translations[currentLang];
+
+        document.documentElement.lang = t.lang;
+        document.documentElement.dir = t.dir;
+        document.body.dir = t.dir;
+        document.title = t.title;
+
+        const setText = (id, val) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = val;
+        };
+
+        setText('brand', t.brand);
+        setText('langToggle', t.toggle);
+        setText('eyebrow', t.eyebrow);
+        setText('headline', t.headline);
+        setText('description', t.description);
+        setText('goalLabel', t.goalLabel);
+        setText('goalDesc', t.goalDesc);
+
+        if (waBtn) {
+          waBtn.textContent = t.waBtn;
+          waBtn.href = `https://wa.me/972592577067?text=${encodeURIComponent(t.waText)}`;
+        }
+      });
+    }
+  </script>
+</body>
+</html>
