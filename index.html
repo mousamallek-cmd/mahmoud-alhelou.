@@ -38,4 +38,132 @@
     h1 { font-size: clamp(1.85rem, 5.5vw, 2.45rem); line-height: 1.28; font-weight: 800; margin-bottom: 16px; }
     .description { font-size: 1rem; line-height: 1.85; color: rgba(255, 255, 255, 0.94); margin-bottom: 26px; white-space: pre-line; }
     .wa-btn {
-      display: inline-flex; align
+      display: inline-flex; align-items: center; justify-content: center; align-self: flex-start;
+      background-color: #d7b16a; color: #16262b; text-decoration: none; font-size: 1.05rem; font-weight: 700;
+      padding: 15px 30px; border-radius: 999px; margin-bottom: 26px;
+    }
+    .goal-card { background: #ffffff; color: #154c43; border-radius: 22px; padding: 26px 24px; }
+    .goal-label { font-size: 0.82rem; font-weight: 700; color: #4f6f6a; margin-bottom: 8px; }
+    .goal-amount { font-size: clamp(2rem, 6vw, 2.5rem); font-weight: 800; color: #155348; margin-bottom: 10px; direction: ltr; text-align: inherit; }
+    .goal-desc { font-size: 0.98rem; line-height: 1.65; color: #415551; }
+  </style>
+</head>
+<body dir="rtl">
+  <div class="container">
+    <header>
+      <div class="brand" id="brand">علي الحلو · غزة</div>
+      <button class="lang-btn" id="langToggle" type="button">English</button>
+    </header>
+    <main>
+      <div class="eyebrow" id="eyebrow">قصتي · غزة، فلسطين</div>
+      <h1 id="headline">قصتي: رحلة نحو التعافي</h1>
+      <p class="description" id="description">اسمي علي الحلو، وأنا من غزة، فلسطين.
+تغيّرت حياتي بعد أن تعرّضت لإصابات خطيرة أثّرت على عدة أجزاء من جسدي.
+أُصبت بجروح بالغة في الوجه، شملت تلفاً واسعاً في الأنف والغضاريف والأنسجة المحيطة به. كما عانيت من كسور في الفقرتين العنقيتين الثانية والرابعة (C2 وC4).
+تسبّبت هذه الإصابات في العمود الفقري بشلل جزئي. ومن خلال العلاج الطبيعي المستمر، استعدت تدريجياً بعضاً من قدراتي، لكنني ما زلت أعاني من الآثار المستمرة لهذه الإصابات.
+اليوم، أحتاج بشكل عاجل إلى الحصول على رعاية طبية متخصصة خارج غزة، بما في ذلك العلاج والجراحة الترميمية التي أوصى بها أطبائي.
+للأسف، تجعل الظروف الصعبة في غزة وموارد عائلتي المالية المحدودة من الصعب للغاية الحصول على الرعاية الطبية التي أحتاجها.
+أنا أتواصل مع الناس حول العالم بأمل واحد بسيط: أن أحصل على فرصة حقيقية للتعافي ومستقبل أفضل.
+كل تبرّع، مهما كان صغيراً، يمكن أن يساعد في تقريبي خطوة من الرعاية الطبية التي أحتاجها.
+إذا لم تتمكن من التبرّع، أرجو منك مشاركة قصتي. لطفك قد يساعد في إيصال رسالتي إلى شخص يمكنه إحداث فرق.
+أنا لا أطلب حياة سهلة. أنا أطلب فرصة لإعادة بناء حياتي.
+شكراً لوقوفكم إلى جانبي.</p>
+      <a id="waBtn" class="wa-btn" href="https://wa.me/972592577067?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B9%D9%84%D9%8A%D8%8C%20%D9%82%D8%B1%D8%A3%D8%AA%20%D9%82%D8%B5%D8%AA%D9%83%20%D9%88%D8%AA%D9%88%D8%A7%D8%B5%D9%84%D8%AA%20%D9%85%D8%B9%D9%83%20%D9%84%D9%84%D8%AF%D8%B9%D8%A5." target="_blank" rel="noopener noreferrer">
+        تواصل معي على واتساب
+      </a>
+      <section class="goal-card">
+        <div class="goal-label" id="goalLabel">هدف الحملة</div>
+        <div class="goal-amount">$10,000 USD</div>
+        <p class="goal-desc" id="goalDesc">رعاية طبية متخصصة، جراحة ترميمية، وعلاج طبيعي خارج غزة</p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const translations = {
+      ar: {
+        dir: 'rtl',
+        lang: 'ar',
+        title: 'علي الحلو · غزة',
+        brand: 'علي الحلو · غزة',
+        toggle: 'English',
+        eyebrow: 'قصتي · غزة، فلسطين',
+        headline: 'قصتي: رحلة نحو التعافي',
+        description: `اسمي علي الحلو، وأنا من غزة، فلسطين.
+تغيّرت حياتي بعد أن تعرّضت لإصابات خطيرة أثّرت على عدة أجزاء من جسدي.
+أُصبت بجروح بالغة في الوجه، شملت تلفاً واسعاً في الأنف والغضاريف والأنسجة المحيطة به. كما عانيت من كسور في الفقرتين العنقيتين الثانية والرابعة (C2 وC4).
+تسبّبت هذه الإصابات في العمود الفقري بشلل جزئي. ومن خلال العلاج الطبيعي المستمر، استعدت تدريجياً بعضاً من قدراتي، لكنني ما زلت أعاني من الآثار المستمرة لهذه الإصابات.
+اليوم، أحتاج بشكل عاجل إلى الحصول على رعاية طبية متخصصة خارج غزة، بما في ذلك العلاج والجراحة الترميمية التي أوصى بها أطبائي.
+للأسف، تجعل الظروف الصعبة في غزة وموارد عائلتي المالية المحدودة من الصعب للغاية الحصول على الرعاية الطبية التي أحتاجها.
+أنا أتواصل مع الناس حول العالم بأمل واحد بسيط: أن أحصل على فرصة حقيقية للتعافي ومستقبل أفضل.
+كل تبرّع، مهما كان صغيراً، يمكن أن يساعد في تقريبي خطوة من الرعاية الطبية التي أحتاجها.
+إذا لم تتمكن من التبرّع، أرجو منك مشاركة قصتي. لطفك قد يساعد في إيصال رسالتي إلى شخص يمكنه إحداث فرق.
+أنا لا أطلب حياة سهلة. أنا أطلب فرصة لإعادة بناء حياتي.
+شكراً لوقوفكم إلى جانبي.`,
+        waBtn: 'تواصل معي على واتساب',
+        waText: 'مرحباً علي، قرأت قصتك وتواصلت معك للدعم.',
+        goalLabel: 'هدف الحملة',
+        goalDesc: 'رعاية طبية متخصصة، جراحة ترميمية، وعلاج طبيعي خارج غزة'
+      },
+      en: {
+        dir: 'ltr',
+        lang: 'en',
+        title: 'Ali Al-Helou · Gaza',
+        brand: 'ALI · GAZA',
+        toggle: 'العربية',
+        eyebrow: 'MY STORY · GAZA, PALESTINE',
+        headline: 'My Story: A Journey Toward Recovery',
+        description: `My name is Ali Al-Helou, and I am from Gaza, Palestine.
+My life changed after I suffered severe injuries that affected several parts of my body.
+I sustained critical facial injuries, including extensive damage to my nose, cartilage, and surrounding tissues. I also suffered fractures in my second and fourth cervical vertebrae (C2 and C4).
+These spinal injuries caused partial paralysis. Through continuous physical therapy, I have gradually regained some of my abilities, yet I still suffer from the ongoing effects of these injuries.
+Today, I urgently need specialized medical care outside Gaza, including the treatment and reconstructive surgery recommended by my doctors.
+Unfortunately, the difficult conditions in Gaza and my family's limited financial resources make it extremely hard to access the medical care I need.
+I am reaching out to people around the world with one simple hope: to have a real chance at recovery and a better future.
+Every donation, no matter how small, can help bring me one step closer to the medical care I need.
+If you cannot donate, please consider sharing my story. Your kindness may help my message reach someone who can make a difference.
+I am not asking for an easy life. I am asking for a chance to rebuild my life.
+Thank you for standing by my side.`,
+        waBtn: 'Message Me on WhatsApp',
+        waText: 'Hello Ali, I read your story and wanted to reach out to support you.',
+        goalLabel: 'FUNDRAISING GOAL',
+        goalDesc: 'Specialized medical care, reconstructive surgery, and physical therapy outside Gaza'
+      }
+    };
+
+    let currentLang = 'ar';
+    const langToggle = document.getElementById('langToggle');
+    const waBtn = document.getElementById('waBtn');
+
+    if (langToggle) {
+      langToggle.addEventListener('click', () => {
+        currentLang = currentLang === 'ar' ? 'en' : 'ar';
+        const t = translations[currentLang];
+
+        document.documentElement.lang = t.lang;
+        document.documentElement.dir = t.dir;
+        document.body.dir = t.dir;
+        document.title = t.title;
+
+        const setText = (id, val) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = val;
+        };
+
+        setText('brand', t.brand);
+        setText('langToggle', t.toggle);
+        setText('eyebrow', t.eyebrow);
+        setText('headline', t.headline);
+        setText('description', t.description);
+        setText('goalLabel', t.goalLabel);
+        setText('goalDesc', t.goalDesc);
+
+        if (waBtn) {
+          waBtn.textContent = t.waBtn;
+          waBtn.href = `https://wa.me/972592577067?text=${encodeURIComponent(t.waText)}`;
+        }
+      });
+    }
+  </script>
+</body>
+</html>
